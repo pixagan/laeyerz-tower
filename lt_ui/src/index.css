@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* TaskTower Landing Theme */
+:root {
+  --tt-bg-900: #0b1020; /* deep navy */
+  --tt-bg-800: #111836; /* dark blue */
+  --tt-purple-700: #5428a5; /* deep purple */
+  --tt-purple-600: #6b38d1; /* accent purple */
+  --tt-blue-600: #2c5bdc; /* accent blue */
+  --tt-white: #ffffff;
+  --tt-offwhite: #f5f7fb;
+  --tt-text-strong: #eaf0ff;
+  --tt-text: #cfd7f0;
+  --tt-border: rgba(255, 255, 255, 0.12);
+  --tt-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.tt-landing {
+  background: radial-gradient(1200px 600px at 100% -10%, rgba(107, 56, 209, 0.25), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, rgba(44, 91, 220, 0.22), transparent 55%),
+    linear-gradient(180deg, var(--tt-bg-900), var(--tt-bg-800));
+  min-height: 100vh;
+  padding: 0;
+  color: var(--tt-text);
+}
+
+.tt-hero {
+  padding: 96px 24px 72px 24px;
+  color: var(--tt-white);
+}
+
+/* Distinct cover styling for hero */
+.tt-hero-cover {
+  background:
+    radial-gradient(800px 400px at 10% 0%, rgba(44, 91, 220, 0.35), transparent 60%),
+    radial-gradient(900px 520px at 90% 10%, rgba(107, 56, 209, 0.45), transparent 55%),
+    linear-gradient(180deg, #0d0f2a 0%, #14183f 50%, #1a1242 100%);
+  position: relative;
+}
+
+.tt-hero-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+  mix-blend-mode: overlay;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.tt-hero-title {
+  font-size: clamp(2.25rem, 2.5vw + 1.5rem, 3.25rem);
+  line-height: 1.1;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.02em;
+  color: var(--tt-text-strong);
+  font-family: 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tt-hero-subtitle {
+  font-size: clamp(1.125rem, 1.1vw + 1rem, 1.35rem);
+  margin: 0;
+  opacity: 0.9;
+}
+
+.tt-section {
+  background: var(--tt-white);
+  padding: 56px 24px;
+}
+
+.tt-section-alt {
+  background: var(--tt-offwhite);
+}
+
+.tt-section .tt-section-inner,
+.tt-section-alt .tt-section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tt-section-text {
+  margin: 0;
+  text-align: center;
+  color: #1b233d;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.tt-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .tt-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .tt-feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tt-card {
+  background: var(--tt-white);
+  border-radius: 14px;
+  border: 1px solid rgba(11, 16, 32, 0.06);
+  box-shadow: 0 10px 18px rgba(13, 18, 34, 0.06);
+  padding: 22px 20px;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(107, 56, 209, 0.08), rgba(44, 91, 220, 0.08));
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.tt-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 28px rgba(13, 18, 34, 0.12);
+  border-color: rgba(11, 16, 32, 0.12);
+}
+
+.tt-card:hover::before {
+  opacity: 1;
+}
+
+.tt-card p {
+  margin: 0;
+  color: #1b233d;
+  font-weight: 600;
+}
+
+.tt-divider-wave {
+  position: relative;
+  height: 36px;
+  background: linear-gradient(180deg, var(--tt-bg-800), var(--tt-white));
+}

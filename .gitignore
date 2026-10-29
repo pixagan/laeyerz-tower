@@ -1,3 +1,13 @@
+.DS_Store
+/lt_ui/node_modules/
+/lt_ui/package-lock.json
+/lu_ui/.env
+.env
+
+/tower/.env
+
+*.env
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

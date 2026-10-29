@@ -35,7 +35,7 @@ npm start
 
 ## The API
 | Route |  What it does | 
-| --- | --- | --- |
+| --- | --- |
 | GET /api/dashboard | Returns Summary of Usage|
 | POST /api/llms | Store LLM Runs |
 | GET /api/llms | GET LLM Run list |
@@ -51,6 +51,18 @@ npm start
 ## UI Usage
 ## Pages
 ### Dashboard -  Summary of traces
+<img width="1286" height="334" alt="Tower_Dash" src="https://github.com/user-attachments/assets/b942d2ad-8060-4778-8251-7179dbafe7d0" />
+
+
 ### LLM - Viewing LLM runs
+<img width="1175" height="746" alt="Tower_LLM_View" src="https://github.com/user-attachments/assets/f443325a-66c2-4bbb-8645-2a15aad65b83" />
+
+
+
+
 ### Tasks -  Viewing Workflow and Agent runs
+<img width="1399" height="744" alt="Tower_FLow" src="https://github.com/user-attachments/assets/d947045d-e09c-444b-8f68-b79ae6ed8dae" />
+
+
+
 

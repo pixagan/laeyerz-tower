@@ -58,14 +58,14 @@ export const ReplayView = ({task}) => {
 
         <div style={{margin:'10px', minHeight:'95vh', backgroundColor:'white', padding:'10px'}}>
 
-            <p className='h3'>Replaying Run</p>
+            <p className='h3' style={{padding:'10px', backgroundColor:'#edf0f0'}}>Replaying Run</p>
 
             {taskRun && taskRun.map((step, index) => (
                 <Card key={step.id} style={{padding:'10px', margin:'10px'}}>
-                    <p className='h5'><span>{index + 1}.</span> <span>{step.name}</span></p>
+                    <p className='h5' style={{padding:'10px', backgroundColor:'#edf0f0'}}><span>{index + 1}.</span> <span>{step.name}</span></p>
 
 
-                   <p className='h5'>Passing in Inputs</p>
+                   <p className='h5' >Inputs</p>
                    {step.inputs && Object.keys(step.inputs).map((input) => (
                     <Row>
                         <Col xs={2}>
@@ -78,7 +78,7 @@ export const ReplayView = ({task}) => {
                       
                    ))}
 
-                   <p className='h5'>Returning Outputs</p>
+                   <p className='h5'>Outputs</p>
                    {step.outputs && Object.keys(step.outputs).map((output) => (
                     <Row>
                         <Col xs={2}>

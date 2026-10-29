@@ -91,11 +91,11 @@ export const TaskDetail = ({task_id}) => {
         <Card.Body>
 
             <ListGroup horizontal>
-                <ListGroup.Item onClick={() => setSelectView('io')} active={selectView == 'io'} style={{paddingTop:'5px', paddingBottom:'5px'}}>IO</ListGroup.Item>
+                <ListGroup.Item onClick={() => setSelectView('io')} active={selectView == 'io'} style={{paddingTop:'5px', paddingBottom:'5px'}}>Summary</ListGroup.Item>
                 <ListGroup.Item onClick={() => setSelectView('replay')} active={selectView == 'replay'} style={{paddingTop:'5px', paddingBottom:'5px'}}>Replay</ListGroup.Item>
                 <ListGroup.Item onClick={() => setSelectView('state')} active={selectView == 'state'} style={{paddingTop:'5px', paddingBottom:'5px'}}>State</ListGroup.Item>
 
-                <ListGroup.Item onClick={() => setSelectView('steps')} active={selectView == 'steps'} style={{paddingTop:'5px', paddingBottom:'5px'}}>Steps</ListGroup.Item>
+                {/* <ListGroup.Item onClick={() => setSelectView('steps')} active={selectView == 'steps'} style={{paddingTop:'5px', paddingBottom:'5px'}}>Steps</ListGroup.Item> */}
                 
                 {/* <ListGroup.Item onClick={() => setSelectView('flow')} active={selectView == 'flow'} style={{paddingTop:'5px', paddingBottom:'5px'}}>Flow</ListGroup.Item> */}
                 
@@ -120,12 +120,15 @@ export const TaskDetail = ({task_id}) => {
                 </>
             )}
 
-            {selectView == 'steps' && (
+
+
+            {/* {selectView == 'steps' && (
                 <>
                  <p className='h4'>Steps</p>
                  <JsonViewer data={task.run} />
                 </>
-            )}
+            )} */}
+
 
             {selectView == 'state' && (
                 <>

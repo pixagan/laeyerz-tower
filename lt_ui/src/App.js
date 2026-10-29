@@ -39,6 +39,7 @@ import DocsScreen from './screens/DocsScreen'
 
 
 
+
 const App = () => {
 
 
@@ -65,6 +66,8 @@ const App = () => {
             
             <Route path='/docs' element={<DocsScreen />} exact /> 
             <Route path='/landing' element={<LandingScreen />} exact /> 
+
+        
           
           </Routes>
 

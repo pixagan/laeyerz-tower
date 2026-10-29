@@ -35,7 +35,7 @@ npm start
 
 ## The API
 | Route |  What it does | 
-| --- | --- | --- |
+| --- | --- |
 | GET /api/dashboard | Returns Summary of Usage|
 | POST /api/llms | Store LLM Runs |
 | GET /api/llms | GET LLM Run list |

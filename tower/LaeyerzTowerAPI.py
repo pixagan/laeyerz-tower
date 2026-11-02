@@ -189,65 +189,36 @@ class LaeyerzTowerAPI:
             created_id = self.db.create_document("projects", newProject)
             newProject["_id"] = str(created_id.inserted_id)
 
-
-            defaultGroup = {
-                "project_id": str(created_id.inserted_id),
-                "name": "__default__",
-                "description": "",
-            }
-
-            group_id = self.db.create_document("groups", defaultGroup)
             
             return {"project": newProject}
 
 
 
-        @self.api.get("/api/groups/{project_id}")
-        async def load_groups(project_id:str):
-
-            groups = self.db.load_documents("groups", {"project_id": project_id})
-            for group in groups:
-                group["_id"] = str(group["_id"])
-            return {"groups": groups}
-
-
-        @self.api.post("/api/groups")
-        async def add_group(group: GroupModel):
-
-            group = group.model_dump() 
-           
-            newGroup = {
-                "project_id": group["project_id"],
-                "name": group["name"],
-                "description": "",
-            }
-            created_id = self.db.create_document("groups", newGroup)
-            newGroup["_id"] = str(created_id.inserted_id)
-            return {"group": newGroup}
-
-
-#------------------ Groups ---------------------------
+#------------------ LLMs ---------------------------
        
         @self.api.post("/api/llms")
         async def add_llm_run(llmrun: LLMModel):
 
-            llmrun = llmrun.model_dump() 
+            llmrun = llmrun.model_dump()
+
+            prompt = llmrun["prompt"]
+
+            prompt_name =  prompt[0:100]
             
 
             newLLMRun = {
-                "llm_id": llmrun["llm_id"],
                 "project_id": llmrun["project_id"],
-                "groups": llmrun["groups"],
-                "name": llmrun["name"],
-                "status": llmrun["status"],
+                "llm_id": llmrun["llm_id"],
+                "task_id": "",
+                "name": "",
+                "hashtags": [],
                 "model": llmrun["model"],
-                "prompt": llmrun["prompt"],
-                "response": llmrun["response"],
-                "tokens": llmrun["tokens"],
-                "completion_id": llmrun["completion_id"],
-                "finish_reason": llmrun["finish_reason"],
-                "tool_calls": llmrun["tool_calls"],
-               
+                "vendor": llmrun["vendor"],
+                "inputs": llmrun["prompt"],
+                "outputs": llmrun["response"],
+                "usage": llmrun["tokens"],
+                "status": llmrun["status"],
+                "metadata": llmrun["metadata"],
             }
             
             self.db.create_document("llm_runs", newLLMRun)
@@ -258,7 +229,7 @@ class LaeyerzTowerAPI:
 
         @self.api.get("/api/llms")
         @self.api.get("/api/llms/")
-        async def load_llm_runs(project_id:str | None = None, group_id:str | None = None):
+        async def load_llm_runs(project_id:str | None = None):
 
             llm_runs = self.db.load_all_documents("llm_runs")
             llm_list = []
@@ -295,17 +266,22 @@ class LaeyerzTowerAPI:
 
             newTask = {
                 "project_id": agent_run["project_id"],
-                "group_id": agent_run["group_id"],
-                "agent_id": agent_run["agent_id"],
+                "flow_id": agent_run["agent_id"],
                 "task_id": agent_run["task_id"],
-                "tasker_type": agent_run["tasker_type"],
+                "flow_type": agent_run["flow_type"],
+                "framework": "",
                 "name": agent_run["name"],
-                "architecture": agent_run["architecture"],
-                "run": json.loads(agent_run["run"]),
+                "hashtags": [],
+                "steps": json.loads(agent_run["steps"]),
                 "outputs": json.loads(agent_run["outputs"]),
                 "inputs": json.loads(agent_run["inputs"]),
                 "state": json.loads(agent_run["state"]),
-                "flow_id": agent_run["agent_id"],
+                "status": "completed",
+                "usage":{},
+                "metadata":{
+                    "architecture": agent_run["architecture"],
+                },
+                
             }
 
             created_id = self.db.create_document("tasks", newTask)
@@ -342,6 +318,31 @@ class LaeyerzTowerAPI:
 
         @self.api.post("/api/flows")
         async def add_flow(flow_model: FlowModel):
+            print("Adding a Flow")
+
+            flow_model = flow_model.model_dump()
+        
+
+            newFlow = {
+                "project_id": flow_model["project_id"],
+                "flow_name": flow_model["flow_name"],
+                "flow_type": flow_model["flow_type"],
+                "architecture": [],
+                "current":""
+            }
+
+            created_id = self.db.create_document("flows", newFlow)
+
+
+            newFlow["_id"] = str(newFlow["_id"])
+        
+            return {"flow": newFlow}
+
+
+
+
+        @self.api.post("/api/flows/architecture/{flow_id}")
+        async def add_flow(flow_id: str, flow_model: FlowModel):
             print("Adding a Flow")
 
             flow_model = flow_model.model_dump()

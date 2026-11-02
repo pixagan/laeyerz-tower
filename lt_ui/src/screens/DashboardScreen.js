@@ -86,7 +86,15 @@ export const LaeyerzDashboardScreen = ({match, history}) => {
 
 
         <div style={{padding:'10px', marginTop:'0px', height:'110vh'}}>
-
+        <section className="tt-hero tt-hero-cover">
+                <Row className="justify-content-center text-center">
+                    <Col xs={12} md={10} lg={8}>
+                        <p className='tt-hero-title'>Welcome to Laeyerz Tower</p>
+                        <p className='tt-hero-subtitle'>Monitoring and Tracking your Agents, Workflows and LLMs</p>
+                        
+                    </Col>
+                </Row>
+            </section>
 
 
         <Row>

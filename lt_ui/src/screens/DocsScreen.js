@@ -55,6 +55,7 @@ export const DocsScreen = ({match, history}) => {
             <div style={{minHeight:'100vh', backgroundColor:'white', padding:'10px'}}>
 
             <p className="h3" style={{textAlign:'center'}}>Tracking your LLM and Task (Agent or Workflow) runs</p>
+            <p>Run Locally on your Machine</p>
 
             <Card style={{padding:'20px'}}> 
                 <p className="h4"> Track the LLM/AI Model Run</p>
@@ -126,7 +127,7 @@ export const DocsScreen = ({match, history}) => {
 
 
                 <Card style={{padding:'20px'}}>
-                    <p className="h4"> Record run</p>
+                    <p className="h4"> Record and replay you Agent and Workflow Runs</p>
                     <p className="h5"> API format for Agent Runs</p>
 
                     <Card.Body>

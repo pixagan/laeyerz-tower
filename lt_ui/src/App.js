@@ -30,7 +30,7 @@ import LandingScreen from './screens/LandingScreen'
 
 import ProjectlistScreen from './screens/ProjectlistScreen'
 
-import LaeyerzDashboardScreen from './screens/LaeyerzDashboardScreen'
+import DashboardScreen from './screens/DashboardScreen'
 import LLMControlPaneScreen from './screens/LLMControlPaneScreen'
 
 import FlowScreen from './screens/FlowScreen'
@@ -54,9 +54,11 @@ const App = () => {
 
           <Routes>
                
-            <Route path='/' element={<LLMControlPaneScreen />} exact /> 
+            {/* <Route path='/' element={<LLMControlPaneScreen />} exact />  */}
 
-            <Route path='/laeyerzdashboard' element={<LaeyerzDashboardScreen />} exact /> 
+            <Route path='/' element={<DashboardScreen />} exact /> 
+
+            <Route path='/dashboard' element={<DashboardScreen />} exact /> 
             <Route path='/tasks' element={<TaskScreen />} exact /> 
             
             <Route path='/llmcontrolpane' element={<LLMControlPaneScreen />} exact /> 
@@ -65,7 +67,7 @@ const App = () => {
             <Route path='/projects' element={<ProjectlistScreen />} exact /> 
             
             <Route path='/docs' element={<DocsScreen />} exact /> 
-            <Route path='/landing' element={<LandingScreen />} exact /> 
+            {/* <Route path='/landing' element={<LandingScreen />} exact />  */}
 
         
           

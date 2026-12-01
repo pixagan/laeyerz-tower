@@ -5,7 +5,7 @@
 .env
 /testcases
 /tower/DbUpdate.py
-
+/tower/__pycache__
 /tower/.env
 
 

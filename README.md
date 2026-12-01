@@ -26,26 +26,43 @@ python LaeyerzTowerAPI.py
 
 # Starting the frontend
 ```bash
-cd lt_ui
+cd ui
 npm start
 ```
-
-# One shot open coming soon
 
 
 ## The API
 | Route |  What it does | 
 | --- | --- |
 | GET /api/dashboard | Returns Summary of Usage|
+
 | POST /api/llms | Store LLM Runs |
 | GET /api/llms | GET LLM Run list |
 | GET /api/llms/{llm_id} | GET LLM Run Detail by id |
+
 | POST /api/tasks | Store Flow Runs |
 | GET /api/tasks | GET Flow run list |
 | GET /api/tasks/task_id | Get the Run/Task detail |
+
 | POST /api/flows | Add a New flow Architecture |
 | GET /api/flows | Get flow list |
 | GET /api/flows/{flow_id} | Get Detail of Flow |
+
+
+## Passing in LLM result
+# model - The LLM params,
+# inputs - messages, string
+# response - dict
+# params - llm_model, temp
+
+
+## Agent / Flow response
+# name
+# model
+# inputs - dict
+# outputs - dict
+# params - dict - task_id, flow_id, framework
+# steps
 
 
 ## UI Usage

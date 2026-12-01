@@ -4,50 +4,51 @@ from laeyerz.utils.KeyManager import KeyManager
 
 km = KeyManager()
 
-db = MongoNode("LaeyerzTower", config={"MONGO_URI": self.km["MONGO_URI"], "MONGO_DB": self.km["MONGO_DB"]})
+db = MongoNode("LaeyerzTower", config={"MONGO_URI": km["MONGO_URI"], "MONGO_DB": km["MONGO_DB"]})
 
 
 
-llm_runs = db.load_documents("llm_runs", {})
+# llm_runs = db.load_documents("llm_runs", {})
 
-for lrun in llm_runs:
-    print(lrun)
+# for lrun in llm_runs:
+#     print(lrun)
 
-    task_id = ""
-    if "completion_id" in lrun:
-        task_id = lrun["completion_id"]
+#     task_id = ""
 
-    inputs = {
-        "prompt": lrun["prompt"]
-    }
+#     if "completion_id" in lrun:
+#         task_id = lrun["completion_id"]
 
-    outputs = {
-        "content": lrun["response"],
-        "finish_reason": ""
-        "tool_calls": "",
-    }
+#     inputs = {
+#         "prompt": lrun["prompt"] 
+#     }
 
-    if "finish_reason" in lrun:
-        outputs["finish_reason"] = lrun["finish_reason"]
-    if "tool_calls" in lrun:
-        outputs["tool_calls"] = lrun["tool_calls"]
+#     outputs = {
+#         "content": lrun["response"],
+#         "finish_reason": ""
+#         "tool_calls": "",
+#     }
 
-    new_run = {
-       "project_id": lrun["project_id"],
-        "llm_id": lrun["llm_id"],
-        "task_id": task_id,
-        "name": lrun["name"],
-        "model": lrun["model"],
-        "vendor": "openai",
-        "inputs": inputs,
-        "outputs": outputs,
-        "usage": lrun["tokens"],
-        "status": "completed",
-        "metadata": lrun["metadata"],
-        "tags": []
-    }
+#     if "finish_reason" in lrun:
+#         outputs["finish_reason"] = lrun["finish_reason"]
+#     if "tool_calls" in lrun:
+#         outputs["tool_calls"] = lrun["tool_calls"]
 
-    db.update_document("llm_runs", str(lrun["_id"]), new_run)
+#     new_run = {
+#        "project_id": lrun["project_id"],
+#         "llm_id": lrun["llm_id"],
+#         "task_id": task_id,
+#         "name": lrun["name"],
+#         "model": lrun["model"],
+#         "vendor": "openai",
+#         "inputs": inputs,
+#         "outputs": outputs,
+#         "usage": lrun["tokens"],
+#         "status": "completed",
+#         "metadata": lrun["metadata"],
+#         "tags": []
+#     }
+
+#     db.update_document("llm_runs", str(lrun["_id"]), new_run)
 
 
 
@@ -82,4 +83,22 @@ for lrun in llm_runs:
 
 
 
+# new_project = {
+#     "name": "doqlets",
+#     "description": "AI Rag platform.",
+# }
+# db.create_document("projects", new_project)
+
+
+new_flow = {
+    "project_id": "6a59d96752c5a284364fdd1e",
+    "flow_name": "block_chat",
+    "flow_type": "workflow",
+    "architecture": {},
+    "inputs": {},
+    "outputs": {},
+    "params": {},
+}
+
+db.create_document("flows", new_flow)
 

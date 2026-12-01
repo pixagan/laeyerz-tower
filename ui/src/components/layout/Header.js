@@ -40,9 +40,9 @@ const Header = () => {
                 <Container>
                 <Navbar.Brand href="/" style={{marginLeft:'20px'}}>Laeyerz Tower</Navbar.Brand>
                 <Nav.Link href="/dashboard">Dash</Nav.Link>
-                <Nav.Link href="/llmcontrolpane">LLMs</Nav.Link>
+                <Nav.Link href="/llms">LLMs</Nav.Link>
                 <Nav.Link href="/tasks">Tasks</Nav.Link>
-                <Nav.Link href="/flows">Flows</Nav.Link>
+                {/* <Nav.Link href="/flows">Flows</Nav.Link> */}
                 <Nav.Link href="/docs">Docs</Nav.Link>
 
                 </Container>
